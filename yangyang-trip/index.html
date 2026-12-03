@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 개인 여행 일정 페이지: 검색엔진 노출 안 함 (포트폴리오 sitemap에도 넣지 않음) -->
+<meta name="robots" content="noindex, nofollow">
+<title>양양 우비 원정대</title>
+<meta name="description" content="12/5~12/7 양양·속초·고성 2박 3일 일정">
+<meta property="og:type" content="website">
+<meta property="og:title" content="양양 우비 원정대 ☔♥">
+<meta property="og:description" content="12/5~12/7 양양·속초·고성 2박 3일. 눌러봐, 하트 나와요">
+<meta name="theme-color" content="#CB7087">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 한 줄 세로 타임라인. 식사·카페 칸은 추천안 + 접히는 B·C 후보 */
+:root{
+  --bg:#FFF1E4;          /* 크림 */
+  --surface:#FFFAF5;
+  --surface-2:#FFD6DC;   /* 연핑크 */
+  --ink:#3B2530;
+  --sub:#7E5E6B;
+  --line:#EDBECA;        /* 핑크 */
+  --accent:#CB7087;      /* 더스티 로즈 */
+  --accent-ink:#FFFFFF;
+  --chip:#FFD6DC;
+  --chip-ink:#5A2E40;
+  --font-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#24171D; --surface:#311F27; --surface-2:#47303A; --ink:#FFF1E4; --sub:#D9B6C2;
+    --line:#5A3D49; --accent:#E39AAD; --accent-ink:#2A1720; --chip:#EDBECA; --chip-ink:#3B2530;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#24171D; --surface:#311F27; --surface-2:#47303A; --ink:#FFF1E4; --sub:#D9B6C2;
+  --line:#5A3D49; --accent:#E39AAD; --accent-ink:#2A1720; --chip:#EDBECA; --chip-ink:#3B2530;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 48px;
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:620px; margin:0 auto; display:flex; flex-direction:column; gap:28px}
+
+/* Hero */
+.hero{position:relative; overflow:hidden; border-radius:0 0 28px 28px;
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px));
+  padding:calc(env(safe-area-inset-top, 0px) + 28px) 22px 26px;
+  background:linear-gradient(160deg,#CB7087 0%,#D98FA3 55%,#EDBECA 100%); color:#FFFFFF}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.55}
+.hero > *:not(canvas){position:relative}
+.eyebrow{font-family:var(--font-num); font-size:12px; letter-spacing:.08em; opacity:.9}
+.hero h1{font-family:var(--font-display); font-weight:400; font-size:clamp(34px, 9vw, 48px); line-height:1.1; margin:8px 0 6px; text-wrap:balance}
+.hero h1 .coat{color:#FFF1E4; text-shadow:0 2px 0 rgba(90,46,64,.25)}
+.hero p{margin:0; opacity:.95}
+.count{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.pill{font-family:var(--font-num); font-variant-numeric:tabular-nums; font-size:13px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.32)}
+.pill.strong{background:#FFF1E4; color:#5A2E40; border-color:transparent; font-weight:600}
+.big-btn{margin-top:20px; width:100%; border:0; cursor:pointer; border-radius:18px; padding:16px 18px;
+  background:#FFF1E4; color:#5A2E40; font-family:var(--font-display); font-size:22px;
+  box-shadow:0 6px 0 rgba(90,46,64,.25); transition:transform .08s ease, box-shadow .08s ease}
+.big-btn:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(90,46,64,.25)}
+button:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.fortune{min-height:3.2em; margin-top:12px; font-size:15px; background:rgba(90,46,64,.22); border-radius:14px; padding:10px 14px}
+
+/* 날씨 */
+.weather{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.wx{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; text-align:center}
+.wx b{display:block; font-family:var(--font-display); font-weight:400; font-size:18px}
+.wx .mm{font-family:var(--font-num); font-variant-numeric:tabular-nums; color:var(--accent); font-weight:600}
+.wx small{color:var(--sub); font-size:12px}
+.note{color:var(--sub); font-size:13px; margin:6px 2px 0}
+
+/* 날짜 칩 */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.days{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; display:flex; gap:8px; padding:10px 0; background:var(--bg)}
+.days a{flex:1; text-align:center; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; padding:8px 4px; font-family:var(--font-display); font-size:17px}
+
+/* 섹션 */
+section{display:flex; flex-direction:column; gap:14px; scroll-margin-top:72px}
+.day-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.day-head h2{font-family:var(--font-display); font-weight:400; font-size:28px; margin:0}
+.day-head span{color:var(--sub); font-size:14px}
+.toggle{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:5px}
+.toggle button{border:0; border-radius:10px; padding:10px 8px; cursor:pointer; background:transparent; color:var(--sub); font-family:var(--font-body); font-size:15px}
+.toggle button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); font-weight:700}
+
+/* 타임라인 */
+.tl{list-style:none; margin:0; padding:0; position:relative}
+.tl::before{content:""; position:absolute; left:58px; top:8px; bottom:8px; width:2px; background:var(--line)}
+.tl > li{display:grid; grid-template-columns:52px 1fr; gap:16px; padding:10px 0; position:relative}
+.tl > li::after{content:""; position:absolute; left:53px; top:19px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--accent)}
+.tl > li.key::after{background:var(--accent)}
+.tl time{font-family:var(--font-num); font-variant-numeric:tabular-nums; font-size:13px; font-weight:600; color:var(--accent); padding-top:3px; text-align:right}
+.body{min-width:0}
+.tl h3{margin:0; font-size:17px; font-weight:700; line-height:1.4}
+.tl p{margin:2px 0 0; color:var(--sub); font-size:14px}
+.tag{display:inline-block; font-size:11px; letter-spacing:.03em; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:2px;
+  background:var(--surface); border:1px solid var(--line); color:var(--sub); font-family:var(--font-body); white-space:nowrap}
+.tag.rec{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+.tag.gf{background:var(--chip); color:var(--chip-ink); border-color:transparent}
+
+/* 사진·지도 버튼 */
+.links{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.links a{font-size:12px; text-decoration:none; color:var(--accent); border:1px solid var(--line); background:var(--surface);
+  border-radius:999px; padding:3px 10px; line-height:1.5}
+.links a.photo{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+
+/* 다른 후보 */
+details.alt{margin-top:8px; border:1px dashed var(--line); border-radius:12px; background:var(--surface)}
+details.alt summary{cursor:pointer; list-style:none; padding:7px 12px; font-size:13px; color:var(--sub)}
+details.alt summary::-webkit-details-marker{display:none}
+details.alt summary::before{content:"▸ "; color:var(--accent)}
+details.alt[open] summary::before{content:"▾ "}
+.alt ul{list-style:none; margin:0; padding:0 12px 10px; display:flex; flex-direction:column; gap:10px}
+.alt li b{font-size:14px}
+.alt li .lbl{font-family:var(--font-num); font-size:12px; color:var(--accent); margin-right:4px}
+.alt li p{margin:0; font-size:13px; color:var(--sub)}
+
+/* 체크리스트 */
+.checks{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+.checks button{display:flex; align-items:center; gap:8px; text-align:left; cursor:pointer; padding:10px 12px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:var(--font-body); font-size:15px; min-width:0}
+.checks .box{flex:none; width:20px; height:20px; border-radius:6px; border:2px solid var(--accent); display:grid; place-items:center; font-size:13px; color:var(--accent-ink)}
+.checks button[aria-pressed="true"] .box{background:var(--accent)}
+.checks button[aria-pressed="true"] span:last-child{text-decoration:line-through; color:var(--sub)}
+.progress{font-family:var(--font-num); font-variant-numeric:tabular-nums; color:var(--sub); font-size:13px}
+footer{color:var(--sub); font-size:13px; text-align:center}
+
+.heart{position:fixed; left:0; top:0; pointer-events:none; z-index:50; line-height:1; user-select:none; will-change:transform, opacity}
+
+@media (max-width:420px){
+  .checks{grid-template-columns:1fr}
+  .tl::before{left:52px}
+  .tl > li{grid-template-columns:46px 1fr; gap:14px}
+  .tl > li::after{left:47px}
+}
+@media (prefers-reduced-motion: reduce){ .big-btn{transition:none} }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="eyebrow">2026.12.05 SAT → 12.07 MON · 양양 · 속초 · 고성</div>
+    <h1>우산 챙겨,<br><span class="coat">우리 바다 보러 간다</span></h1>
+    <p>비 예보? 상관없어. 온천풀이랑 맛집이랑 너 있으면 됨.</p>
+    <div class="count">
+      <span class="pill strong" id="dday">출발까지 계산 중</span>
+      <span class="pill">2박 3일</span>
+      <span class="pill">여친 PICK 반영</span>
+    </div>
+    <button class="big-btn" id="luckBtn" type="button">눌러봐 ♥ 이번 여행 운세</button>
+    <div class="fortune" id="fortune" aria-live="polite">화면 아무 데나 눌러도 하트가 나와요. 가게마다 카카오맵이랑 블로그 후기 링크 있어요.</div>
+  </header>
+
+  <div>
+    <div class="weather" aria-label="날씨 예보">
+      <div class="wx"><b>토</b><span class="mm">73mm</span><br><small>비 · 6~10℃</small></div>
+      <div class="wx"><b>일</b><span class="mm">79mm</span><br><small>비 · 7~10℃</small></div>
+      <div class="wx"><b>월</b><span class="mm">29mm</span><br><small>비 · 5~6℃</small></div>
+    </div>
+    <p class="note">12/4 새벽 예보 기준. 그래서 일요일은 비 오는 버전이 기본이에요.</p>
+  </div>
+
+  <nav class="days" aria-label="날짜 바로가기">
+    <a href="#sat">토 12/5</a>
+    <a href="#sun">일 12/6</a>
+    <a href="#mon">월 12/7</a>
+  </nav>
+
+  <!-- 토요일 -->
+  <section id="sat">
+    <div class="day-head"><h2>토요일 · 출발</h2><span>부천 → 안양 → 양양</span></div>
+    <ol class="tl">
+      <li><time>17:00</time><div class="body"><h3>부천 출발</h3><p>운전 담당 시동 ON</p></div></li>
+      <li class="key"><time>17:50</time><div class="body"><h3>안양에서 픽업<span class="tag gf">여자친구 탑승</span></h3><p>이 여행의 메인 게스트 등장</p></div></li>
+      <li><time>18:00</time><div class="body"><h3>양양으로 출발</h3><p>빗길이라 넉넉하게. 서울양양고속도로 타고 쭉</p></div></li>
+      <li class="key"><time>19:00</time><div class="body">
+        <h3>가평휴게소에서 저녁<span class="tag rec">추천</span></h3>
+        <p>양양 방향(춘천방향). 들깨수제비 · 소머리곰탕 · 치즈라면, 디저트는 호두잣과자. 여기서 회 포장 전화 주문</p>
+        <div class="links" data-kid="25617662" data-blog="https://blog.naver.com/leeleenote/224477413152"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>홍천휴게소</b><p>가평보다 30분쯤 더 가서. 배가 덜 고프면 여기서</p><div class="links" data-kid="1832981081" data-post="https://www.trvlogue.com/ko/hongcheon-rest-stop-yangyang"></div></li>
+          <li><span class="lbl">C</span><b>내린천휴게소</b><p>도로 위에 떠 있는 휴게소. 토요일엔 20:30에 닫아서 빠듯해요</p><div class="links" data-kid="1925596434" data-post="https://m.ekn.kr/view.php?key=452834"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>21:10</time><div class="body">
+        <h3>양양회포장 픽업<span class="tag rec">추천</span></h3>
+        <p>착한가격업소 · 모둠회 소 49,000 · 라스트오더 21:30. 가는 길에 있어서 4분만 돌아가요</p>
+        <div class="links" data-kid="1862347123" data-blog="https://blog.naver.com/twinklehg/224491879897"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>후진활어센터</b><p>호텔에서 북쪽으로 5분, 22시까지. 회가 품절이면 여기로</p><div class="links" data-kid="889070619"></div></li>
+          <li><span class="lbl">C</span><b>북청닭강정</b><p>양양읍, 23시까지. 깻잎 닭강정. 회랑 같이 사도 좋아요</p><div class="links" data-kid="17887363"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>21:25</time><div class="body"><h3>더 낙산 호텔 체크인</h3><p>디럭스 더블 오션뷰 · 키오스크 셀프 체크인</p><div class="links" data-kid="1590870434"></div></div></li>
+      <li><time>밤</time><div class="body"><h3>오션뷰 방에서 회 파티</h3><p>빗소리 들으면서. 비 그치면 낙산해변 밤산책</p></div></li>
+    </ol>
+  </section>
+
+  <!-- 일요일 -->
+  <section id="sun">
+    <div class="day-head"><h2>일요일 · 메인 데이</h2><span>양양 → 델피노 → 속초 → 고성</span></div>
+    <div class="toggle" role="group" aria-label="날씨별 오전 일정">
+      <button type="button" id="btnRain" aria-pressed="true">비 오면 (기본)</button>
+      <button type="button" id="btnSun" aria-pressed="false">맑으면 케이블카</button>
+    </div>
+
+    <ol class="tl" id="amRain">
+      <li><time>~09:00</time><div class="body"><h3>늦잠 + 오션뷰 감상</h3><p>비 오는 바다는 방에서 보는 게 제일 좋아요</p></div></li>
+      <li class="key"><time>09:20</time><div class="body">
+        <h3>진시미엔<span class="tag gf">여친 PICK</span><span class="tag rec">추천</span></h3>
+        <p>짬뽕·짜장 맛집. 09:30 오픈인데 테이블 6개라 10분 먼저 줄서기. 호텔에서 차로 3분, 걸어서 11분</p>
+        <div class="links" data-kid="1838668560" data-blog="https://blog.naver.com/eunjin_513/224460893705"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>낙산 바람꽃해녀마을</b><p>해물뚝배기·전복구이, 08:30 오픈. 웨이팅 길면 여기로. 차로 3분</p><div class="links" data-kid="697086636" data-blog="https://blog.naver.com/dodododoyeon/224491908311"></div></li>
+          <li><span class="lbl">C</span><b>진주횟집</b><p>겨울 별미 도치탕 · 물회, 08:00 오픈. 호텔 바로 옆</p><div class="links" data-kid="9420657" data-blog="https://blog.naver.com/ini_jini/224456758354"></div></li>
+        </ul></details>
+      </div></li>
+      <li><time>10:30</time><div class="body"><h3>체크아웃</h3><p>델피노까지 차로 25분</p></div></li>
+    </ol>
+
+    <ol class="tl" id="amSun" hidden>
+      <li class="key"><time>08:30</time><div class="body"><h3>낙산 바람꽃해녀마을</h3><p>진시미엔은 09:30 오픈이라 맑은 날은 여기서 빠르게</p><div class="links" data-kid="697086636" data-blog="https://blog.naver.com/dodododoyeon/224491908311"></div></div></li>
+      <li><time>09:15</time><div class="body"><h3>체크아웃</h3><p>설악산 소공원까지 26분</p></div></li>
+      <li class="key"><time>09:45</time><div class="body"><h3>권금성 케이블카 + 신흥사</h3><p>왕복 16,000원 · 미끄럼 방지 신발 필수</p><div class="links" data-kid="7949134"></div></div></li>
+      <li><time>11:40</time><div class="body"><h3>델피노로 이동</h3><p>소공원에서 19분</p></div></li>
+    </ol>
+
+    <ol class="tl">
+      <li class="key"><time>10:55</time><div class="body"><h3>델피노 번호표 뽑기</h3><p>소노캄 로비. 맑은 날 버전은 12시 직전 도착</p><div class="links" data-kid="7822925"></div></div></li>
+      <li><time>11:00</time><div class="body">
+        <h3>카페 긷<span class="tag rec">추천</span></h3>
+        <p>델피노 바로 옆 원암. 설악산 뷰 카페, 노란옥수수 커피아이스크림 · 생망고주스. 카카오 4.0 (후기 278). 10:30 오픈</p>
+        <div class="links" data-kid="1412106760"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>더 엠브로시아</b><p>리조트 안 이스트타워 10층, 걸어서 가요. 솔방울 라떼. 카카오 3.5</p><div class="links" data-kid="2032527565"></div></li>
+          <li><span class="lbl">C</span><b>시드누아</b><p>울산바위 뷰 대형 베이커리 카페, 바람꽃마을. 카카오 3.7</p><div class="links" data-kid="2104582750"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>12:00</time><div class="body"><h3>객실 배정 + 조식 예약</h3><p>고층 · 울산바위 잘 보이는 방으로 부탁하기</p></div></li>
+      <li><time>12:30</time><div class="body">
+        <h3>속초 중앙시장 길거리 점심<span class="tag rec">추천</span></h3>
+        <p>짬뽕 먹었으니 조금씩 나눠 먹기. 어묵 · 오징어순대 · 막걸리 술빵</p>
+        <div class="links" data-kid="12797187" data-label="중앙시장"></div>
+        <div class="links" data-kid="1322362283" data-label="부산시장어묵"></div>
+        <div class="links" data-kid="1014854920" data-label="막걸리술빵"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>총각네대게</b><p>앉아서 먹고 싶으면. 홍게라면 10,000 + 게딱지밥 3,000, 평점 4.7</p><div class="links" data-kid="17866749"></div></li>
+          <li><span class="lbl">C</span><b>속초감자옹심이</b><p>따끈한 감자옹심이, 평점 4.2</p><div class="links" data-kid="1600243658"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>13:20</time><div class="body">
+        <h3>저녁거리 쇼핑 · 북청닭강정<span class="tag rec">추천</span></h3>
+        <p>순살강정 22,000 · 깻잎 토핑. 식어도 맛있는 게 속초 닭강정. 오징어순대 한 판 추가</p>
+        <div class="links" data-kid="18332083" data-blog="https://blog.naver.com/sujuan486/224474500655"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>중앙닭강정</b><p>보통 · 매콤 · 달콤 맛 고르기. 카카오 후기는 닫혀 있어요</p><div class="links" data-kid="12133289"></div></li>
+          <li><span class="lbl">C</span><b>만석닭강정</b><p>제일 유명하지만 카카오 2.9</p><div class="links" data-kid="25046636"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>13:45</time><div class="body">
+        <h3>옥란푸딩<span class="tag rec">추천</span></h3>
+        <p>요즘 핫한 속초 디저트. 순두부 푸딩 5,000 · 감자 · 밤 푸딩도. 소품 가득한 아늑한 가게, 18:30까지. 붐비면 포장해서 방 디저트로</p>
+        <div class="links" data-kid="233006036" data-blog="https://blog.naver.com/alwayshappyws/224478459558"></div>
+        <details class="alt"><summary>다른 후보 B · C · D</summary><ul>
+          <li><span class="lbl">B</span><b>카페 셜터 SHLTR</b><p>바다 앞 통창 카페. 흔들바위 무스케이크 16,500. 카카오 4.7 (후기 1,987)</p><div class="links" data-kid="916428744" data-blog="https://loohin.tistory.com/102"></div></li>
+          <li><span class="lbl">C</span><b>테일포터리스튜디오</b><p>도자기 공방 카페. 대게 · 감자 타르트, GQ 소개. 카카오 4.6</p><div class="links" data-kid="1254090030"></div></li>
+          <li><span class="lbl">D</span><b>너울집</b><p>한옥 정원 카페. 인절미 크림라떼. 델피노 가는 길. 카카오 4.6</p><div class="links" data-kid="766017996"></div></li>
+        </ul></details>
+      </div></li>
+      <li class="key"><time>15:15</time><div class="body"><h3>소노캄 델피노 C 입실</h3><p>설악마운틴뷰 · 패밀리 트윈. 인피니티풀 월요일권 폰으로 예매</p></div></li>
+      <li><time>16:00</time><div class="body"><h3>온천 사우나</h3><p>실내 운영 중. 노천탕은 겨울이라 쉬어요</p></div></li>
+      <li class="key"><time>18:30</time><div class="body">
+        <h3>방에서 닭강정 파티</h3>
+        <p>사우나 끝나고 낮에 사 온 닭강정 + 오징어순대 펼치기. 울산바위 뷰는 덤</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- 월요일 -->
+  <section id="mon">
+    <div class="day-head"><h2>월요일 · 온천풀 데이</h2><span>델피노 → 속초 → 집</span></div>
+    <ol class="tl">
+      <li><time>07:00</time><div class="body"><h3>조식 · 셰프스키친<span class="tag">패키지 포함</span></h3><p>소노캄 B동 지하 2층</p><div class="links" data-kid="1869687513"></div></div></li>
+      <li><time>08:40</time><div class="body"><h3>체크아웃</h3><p>짐은 차에, 수영복이랑 세면도구만 들고</p></div></li>
+      <li class="key"><time>09:00</time><div class="body"><h3>인피니티풀<span class="tag rec">하이라이트</span></h3><p>소노펠리체 11층 온천 루프탑풀 · 오전이라 울산바위가 제일 잘 보여요. 10:20까지 놀고 씻기</p><div class="links" data-kid="1157124710"></div></div></li>
+      <li class="key"><time>10:50</time><div class="body">
+        <h3>완도회식당<span class="tag gf">여친 PICK</span><span class="tag rec">추천</span></h3>
+        <p>산오징어 물회 · 가자미 물회. 점심 전에 끝나는 아침 물회집이라 일찍. 착한가격업소</p>
+        <div class="links" data-kid="21449776"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>창바위식당</b><p>닭 육수 찌개, 델피노 근처</p><div class="links" data-kid="15188110"></div></li>
+          <li><span class="lbl">C</span><b>송원</b><p>리조트 안 한식, 15시까지</p><div class="links" data-kid="17781394"></div></li>
+        </ul></details>
+      </div></li>
+      <li><time>12:00</time><div class="body"><h3>집으로 출발</h3><p>비 오면 천천히</p></div></li>
+      <li><time>13:00</time><div class="body">
+        <h3>내린천휴게소 전망카페<span class="tag rec">추천</span></h3>
+        <p>집 가는 길이라 동선 손해 없음. 커피 한 잔 + 스트레칭</p>
+        <div class="links" data-kid="1925596434"></div>
+        <details class="alt"><summary>다른 후보 B · C</summary><ul>
+          <li><span class="lbl">B</span><b>카페느루 (캠핑느루)</b><p>점심 전에 들르면 완도회식당 시간이 빠듯해요</p><div class="links" data-kid="1611752005"></div></li>
+          <li><span class="lbl">C</span><b>바로 귀가</b><p>피곤하면 이걸로</p></li>
+        </ul></details>
+      </div></li>
+      <li><time>15:30</time><div class="body"><h3>안양 도착</h3><p>다음 여행 계획 시작</p></div></li>
+    </ol>
+  </section>
+
+  <section id="pack">
+    <div class="day-head"><h2>챙길 것</h2><span class="progress" id="packCount">0 / 6</span></div>
+    <div class="checks" id="checks">
+      <button type="button" data-k="swim" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>수영복 · 래쉬가드</span></button>
+      <button type="button" data-k="aqua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>아쿠아슈즈</span></button>
+      <button type="button" data-k="umb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>우산 · 우비</span></button>
+      <button type="button" data-k="shoe" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>안 미끄러지는 신발</span></button>
+      <button type="button" data-k="brush" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>칫솔 · 치약</span></button>
+      <button type="button" data-k="snack" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>차에서 먹을 간식</span></button>
+    </div>
+    <p class="note">체크한 건 이 폰에만 저장돼요.</p>
+  </section>
+
+  <footer>비가 와도 일정은 맑음 · 하트는 무제한</footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 사진·지도 링크 */
+  Array.prototype.forEach.call(document.querySelectorAll('.links'), function(box){
+    var id = box.dataset.kid, q = box.dataset.q, label = box.dataset.label;
+    function add(href, text, cls){
+      var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = text; if (cls) a.className = cls; box.appendChild(a);
+    }
+    if (id){
+      add('https://place.map.kakao.com/' + id, '📍 ' + (label ? label + ' ' : '') + '카카오맵 · 사진', 'photo');
+    } else if (q){
+      add('https://map.kakao.com/link/search/' + encodeURIComponent(q), '📍 카카오맵에서 찾기');
+    }
+    if (box.dataset.blog) add(box.dataset.blog, '📝 블로그 후기');
+    if (box.dataset.post) add(box.dataset.post, '📝 소개 글');
+  });
+
+  /* 출발 카운트다운 */
+  var depart = new Date('2026-12-05T17:00:00+09:00').getTime();
+  var end = new Date('2026-12-07T16:00:00+09:00').getTime();
+  var ddayEl = document.getElementById('dday');
+  function tick(){
+    var now = Date.now();
+    if (now < depart){
+      var ms = depart - now, d = Math.floor(ms/86400000), h = Math.floor((ms%86400000)/3600000), m = Math.floor((ms%3600000)/60000);
+      ddayEl.textContent = '출발까지 ' + (d > 0 ? d + '일 ' : '') + h + '시간 ' + m + '분';
+    } else if (now < end){ ddayEl.textContent = '지금 여행 중 ♥'; }
+    else { ddayEl.textContent = '다음 여행은 언제 가?'; }
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* 하트 */
+  var colors = ['#CB7087', '#EDBECA', '#FFD6DC', '#E58AA2'];
+  var glyphs = ['♥','♥','♥','❤','💗','💕'];
+  function burst(x, y, n){
+    n = reduce ? 3 : (n || 12);
+    for (var i = 0; i < n; i++){
+      var s = document.createElement('span');
+      s.className = 'heart';
+      s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.color = colors[i % colors.length];
+      s.style.fontSize = (16 + Math.random()*18) + 'px';
+      document.body.appendChild(s);
+      var ang = Math.random()*Math.PI*2, dist = 50 + Math.random()*90;
+      var dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist - 60, rot = (Math.random()-.5)*60;
+      var frames = reduce
+        ? [{transform:'translate('+(x-10)+'px,'+(y-10)+'px)', opacity:1},{transform:'translate('+(x-10)+'px,'+(y-10)+'px)', opacity:0}]
+        : [{transform:'translate('+(x-10)+'px,'+(y-10)+'px) scale(.4)', opacity:1},
+           {transform:'translate('+(x-10+dx*.6)+'px,'+(y-10+dy*.6)+'px) scale(1.15) rotate('+rot+'deg)', opacity:1, offset:.45},
+           {transform:'translate('+(x-10+dx)+'px,'+(y-10+dy+40)+'px) scale(.9) rotate('+(rot*1.6)+'deg)', opacity:0}];
+      var an = s.animate(frames, {duration: reduce ? 500 : 900 + Math.random()*500, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards'});
+      an.onfinish = (function(el){ return function(){ el.remove(); }; })(s);
+    }
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (e.target.closest('a')) return;
+    burst(e.clientX, e.clientY, 10);
+  });
+
+  /* 운세 */
+  var lines = [
+    '고층 배정 운 ★★★★☆ · 번호표만 일찍 뽑으면 됨',
+    '닭강정 과식 운 ★★★★★ · 저녁까지 안 뜯고 참기 실패 예정',
+    '케이블카 운 ★☆☆☆☆ · 대신 온천풀 운이 ★★★★★',
+    '짬뽕 웨이팅 운 ★★★☆☆ · 15분 일찍 가면 이김',
+    '운전 담당 칭찬받을 운 ★★★★★ · 휴게소 간식은 조수석이 쏘기',
+    '디저트 운 ★★★★★ · 푸딩 마지막 한 스푼 두고 싸울 수도',
+    '우산 운 ★★☆☆☆ · 한 우산 같이 쓰게 될 확률 높음',
+    '회 파티 운 ★★★★★ · 빗소리 + 오션뷰 + 회 = 완벽',
+    '물회 운 ★★★★☆ · 풀에서 제때 나오면 이김'
+  ];
+  var last = -1, fortune = document.getElementById('fortune');
+  document.getElementById('luckBtn').addEventListener('click', function(e){
+    var i; do { i = Math.floor(Math.random()*lines.length); } while (i === last && lines.length > 1);
+    last = i; fortune.textContent = lines[i];
+    var r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, 22);
+  });
+
+  /* 일요일 오전 비/맑음 */
+  var bR = document.getElementById('btnRain'), bS = document.getElementById('btnSun');
+  var pR = document.getElementById('amRain'), pS = document.getElementById('amSun');
+  function setPlan(sunny){
+    bR.setAttribute('aria-pressed', String(!sunny)); bS.setAttribute('aria-pressed', String(sunny));
+    pR.hidden = sunny; pS.hidden = !sunny;
+  }
+  bR.addEventListener('click', function(){ setPlan(false); });
+  bS.addEventListener('click', function(){ setPlan(true); });
+
+  /* 체크리스트 */
+  var KEY = 'yangyang-pack-v2', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(err){ state = {}; }
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#checks button'));
+  var countEl = document.getElementById('packCount');
+  function render(){
+    var done = 0;
+    btns.forEach(function(b){
+      var on = !!state[b.dataset.k];
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.box').textContent = on ? '✓' : '';
+      if (on) done++;
+    });
+    countEl.textContent = done + ' / ' + btns.length + (done === btns.length ? ' · 출발 준비 끝!' : '');
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state[b.dataset.k] = !state[b.dataset.k];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(err){}
+      render();
+    });
+  });
+  render();
+
+  /* 히어로 빗줄기 */
+  var cv = document.getElementById('rain');
+  if (cv && cv.getContext && !reduce){
+    var ctx = cv.getContext('2d'), drops = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size(){
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      drops = []; var n = Math.round(W/9);
+      for (var i = 0; i < n; i++) drops.push({x:Math.random()*W, y:Math.random()*H, l:8+Math.random()*14, v:3+Math.random()*4});
+    }
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (var i = 0; i < drops.length; i++){
+        var d = drops[i];
+        ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.l);
+        d.y += d.v; d.x -= .4;
+        if (d.y > H){ d.y = -d.l; d.x = Math.random()*W; }
+      }
+      ctx.stroke(); requestAnimationFrame(frame);
+    }
+    size(); window.addEventListener('resize', size); requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
