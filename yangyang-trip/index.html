@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 개인 여행 일정 페이지: 검색엔진 노출 안 함 (포트폴리오 sitemap에도 넣지 않음) -->
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
 <title>양양 우비 원정대</title>
 <meta name="description" content="12/5~12/7 양양·속초·고성 2박 3일 일정">
 <meta property="og:type" content="website">
@@ -31,18 +32,8 @@
   --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#24171D; --surface:#311F27; --surface-2:#47303A; --ink:#FFF1E4; --sub:#D9B6C2;
-    --line:#5A3D49; --accent:#E39AAD; --accent-ink:#2A1720; --chip:#EDBECA; --chip-ink:#3B2530;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#24171D; --surface:#311F27; --surface-2:#47303A; --ink:#FFF1E4; --sub:#D9B6C2;
-  --line:#5A3D49; --accent:#E39AAD; --accent-ink:#2A1720; --chip:#EDBECA; --chip-ink:#3B2530;
-  color-scheme:dark;
-}
+/* 다크모드 폰에서도 항상 밝은 핑크 테마로 보이게 고정 */
+:root, :root[data-theme="dark"]{ color-scheme:light }
 *{box-sizing:border-box}
 body{
   margin:0;
@@ -74,7 +65,7 @@ body{
   box-shadow:0 6px 0 rgba(90,46,64,.25); transition:transform .08s ease, box-shadow .08s ease}
 .big-btn:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(90,46,64,.25)}
 button:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
-.fortune{min-height:3.2em; margin-top:12px; font-size:15px; background:rgba(90,46,64,.22); border-radius:14px; padding:10px 14px}
+.fortune{min-height:3.2em; margin-top:12px; font-size:15px; background:rgba(255,255,255,.24); border:1px solid rgba(255,255,255,.35); border-radius:14px; padding:10px 14px}
 
 /* 날씨 */
 .weather{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
